@@ -1,17 +1,18 @@
+
 #Where user can add filament names in the list
 list_1 = list([])
 list_1.append(input("Enter filament name: "))
 
 #Request for the amount of filament and second list
 list_2 = list([])
-list_2.append(input("Enter filament amount (Grams): "))
+list_2.append(int(input("Enter filament amount (Grams): ")))
 
-
-
-#For when the user wants to see all the filament stored in the list
-if input("Do you want to see filaments added? (y/n): ") == "y":
-  for x in list_1:
-     for x in list_2:
-         print(list_1, list_2)
-         if input("Would you like to add another filament? (y/n): ") == "n":
-            print ()
+#To calculate changed amount in grams
+if input("Would you like to change your filament details? (y/n) ") == "y":
+    filament = input("Which filament are you changing? ")
+    if filament in list_1:
+         for x, y in zip(list_1, list_2):
+            change = int(input("How much filament have you spent or bought (grams)?: "))
+            if x == filament:
+                for f, n in zip(list_1, list_2):
+                    print(y - change)

@@ -1,4 +1,3 @@
-
 #Where user can add filament names in the list
 list_1 = list([])
 def add_name():
@@ -17,22 +16,25 @@ def adjust_amount():
             for x, y in zip(list_1, list_2):
                 change = int(input("How much filament have you spent or bought (grams)?: "))
                 if x == filament:
-                     for f, n in zip(list_1, list_2):
-                        print(f" You now have {y - change} grams of filament!")
+                    print(f" You now have {y - change} grams of filament!")
 
 #For displaying list data
 def display_list():
     l = zip(x, y)
 
-if input("Would you like to save your filament? (y/n) ") == "y":
-    add_name()
-    filament_amount()
+repeat = "y"
+
+while repeat == "y":
     
-    if input("Have you had any changes in you filament amount? (y/n) ") == "y":
-        adjust_amount()
+    if input("Would you like to save your filament? (y/n) ") == "y":
+        add_name()
+        filament_amount()
+        
+        if input("Have you had any changes in you filament amount? (y/n) ") == "y":
+            adjust_amount()
+
+        else:
+            print("No changes made. ")
 
     else:
-        print("No changes made. ")
-
-else:
-    print("No filament added ")
+        print("No filament added ")
